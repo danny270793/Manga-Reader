@@ -1,0 +1,126 @@
+import CoreGraphics
+import Foundation
+import MangaCore
+
+/// What an import did.
+public struct ImportReport: Equatable, Sendable {
+  /// The manga the files went to, new or existing.
+  public var mangaID: UUID
+  /// File names copied into the library.
+  public var copied: [String]
+  /// Files that were not copied, each with the reason.
+  public var skipped: [String]
+}
+
+extension LibraryStore {
+  /// Imports a folder as one manga. The folder name is the title. Its CBZ and
+  /// PDF files become the volumes. Other files and sub-folders are skipped.
+  ///
+  /// A manga with the same title (case-insensitive) already in the library
+  /// receives the files: finished volumes keep their progress.
+  public func importFolder(at folder: URL) throws -> ImportReport {
+    let children = try FileManager.default.contentsOfDirectory(
+      at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles])
+    let title = folder.lastPathComponent
+    let existing = mangas.first { $0.title.caseInsensitiveCompare(title) == .orderedSame }
+    let files = children.filter { isRegularFile($0) }
+    return try add(files: files, to: existing?.id, title: title)
+  }
+
+  /// Imports loose files. They go to `mangaID` when given, or to a new manga called `title`.
+  public func importFiles(_ files: [URL], into mangaID: UUID?, title: String) throws -> ImportReport {
+    try add(files: files, to: mangaID, title: title)
+  }
+
+  private func add(files: [URL], to existingID: UUID?, title: String) throws -> ImportReport {
+    var skipped: [String] = []
+    var candidates: [(source: URL, name: String, kind: VolumeKind, size: Int64)] = []
+    for url in files {
+      let name = url.lastPathComponent
+      guard let kind = VolumeKind(fileName: name) else {
+        skipped.append("\(name): not a CBZ or PDF file")
+        continue
+      }
+      let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).map(Int64.init) ?? 0
+      candidates.append((url, name, kind, size))
+    }
+    guard !candidates.isEmpty else { throw MangaDataError.nothingToImport }
+
+    let isNew = existingID == nil
+    let mangaID = existingID ?? UUID()
+    if isNew {
+      mangas.append(Manga(id: mangaID, title: title))
+    }
+    guard let index = mangas.firstIndex(where: { $0.id == mangaID }) else {
+      throw MangaDataError.nothingToImport
+    }
+    mangas[index].merge(imported: candidates.map {
+      Volume(fileName: $0.name, kind: $0.kind, byteSize: $0.size)
+    })
+
+    try FileManager.default.createDirectory(
+      at: root.appending(path: mangaID.uuidString, directoryHint: .isDirectory),
+      withIntermediateDirectories: true)
+
+    var copied: [String] = []
+    for candidate in candidates {
+      guard let volume = mangas[index].volumes.first(where: {
+        $0.fileName.caseInsensitiveCompare(candidate.name) == .orderedSame
+      }) else { continue }
+      let destination = fileURL(mangaID: mangaID, volume: volume)
+      do {
+        try? FileManager.default.removeItem(at: destination)
+        try FileManager.default.copyItem(at: candidate.source, to: destination)
+        mangas[index].setPageCount(pageCount(of: destination, kind: candidate.kind), volumeID: volume.id)
+        copied.append(candidate.name)
+      } catch {
+        mangas[index].removeFile(volumeID: volume.id)
+        skipped.append("\(candidate.name): \(error.localizedDescription)")
+      }
+    }
+
+    if copied.isEmpty {
+      // Nothing was copied: a new manga must not stay in the library empty.
+      if isNew { mangas.removeAll { $0.id == mangaID } }
+      throw MangaDataError.nothingToImport
+    }
+
+    makeCoverIfMissing(mangaID: mangaID)
+    try save()
+    return ImportReport(mangaID: mangaID, copied: copied, skipped: skipped)
+  }
+
+  /// Page count of a copied file, or `0` if it cannot be read.
+  private func pageCount(of url: URL, kind: VolumeKind) -> Int {
+    switch kind {
+    case .cbz: (try? CBZReader.pagePaths(in: url).count) ?? 0
+    case .pdf: PDFReader.pageCount(of: url)
+    }
+  }
+
+  /// Writes the cover from the first readable page of the first downloaded volume.
+  private func makeCoverIfMissing(mangaID: UUID) {
+    let cover = coverURL(mangaID: mangaID)
+    guard !FileManager.default.fileExists(atPath: cover.path),
+      let manga = mangas.first(where: { $0.id == mangaID }),
+      let volume = manga.downloadedVolumes.first
+    else { return }
+    let file = fileURL(mangaID: mangaID, volume: volume)
+    let image: CGImage?
+    switch volume.kind {
+    case .cbz:
+      image = (try? CBZReader.pagePaths(in: file).first).flatMap { path in
+        (try? CBZReader.pageData(at: path, in: file)).flatMap { CoverImage.decode($0) }
+      }
+    case .pdf:
+      image = try? PDFReader.renderPage(at: 0, of: file, maxSide: 600)
+    }
+    if let image {
+      try? CoverImage.writeJPEG(image, to: cover)
+    }
+  }
+
+  private func isRegularFile(_ url: URL) -> Bool {
+    (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
+  }
+}
