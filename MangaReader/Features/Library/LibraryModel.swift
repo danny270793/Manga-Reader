@@ -1,0 +1,76 @@
+import Foundation
+import MangaCore
+import MangaData
+import Observation
+
+/// The library as the screens see it. The files are handled by `LibraryStore`;
+/// this model keeps the list and reports what each import did.
+@MainActor @Observable
+final class LibraryModel {
+  private(set) var mangas: [Manga] = []
+  private(set) var store: LibraryStore?
+  /// The last message to show: an import summary or an error.
+  var message: String?
+  /// Loose files waiting for the user to name their manga.
+  var pendingFiles: [URL] = []
+  var pendingTitle = ""
+
+  func load() async {
+    guard store == nil else { return }
+    do {
+      let store = try LibraryStore(root: try LibraryStore.defaultRoot())
+      self.store = store
+      mangas = await store.mangas
+    } catch {
+      message = error.localizedDescription
+    }
+  }
+
+  func manga(id: UUID) -> Manga? {
+    mangas.first { $0.id == id }
+  }
+
+  /// The cover image of a manga, or `nil` before the store is open.
+  func coverURL(for mangaID: UUID) -> URL? {
+    store?.coverURL(mangaID: mangaID)
+  }
+
+  /// Imports a folder. Its name is the manga title.
+  func importFolder(_ folder: URL) async {
+    await perform([folder]) { store in
+      try await store.importFolder(at: folder)
+    }
+  }
+
+  /// Puts loose files into the manga called `title`, or into a new one.
+  func importFiles(_ files: [URL], title: String) async {
+    let existing = mangas.first { $0.title.caseInsensitiveCompare(title) == .orderedSame }?.id
+    await perform(files) { store in
+      try await store.importFiles(files, into: existing, title: title)
+    }
+  }
+
+  /// Puts files back into a manga whose copies were removed.
+  func reimport(_ files: [URL], mangaID: UUID) async {
+    await perform(files) { store in
+      try await store.importFiles(files, into: mangaID, title: "")
+    }
+  }
+
+  /// Runs an import, keeping the security-scoped access the Files app gave us.
+  private func perform(
+    _ urls: [URL],
+    _ work: (LibraryStore) async throws -> ImportReport
+  ) async {
+    guard let store else { return }
+    let scoped = urls.filter { $0.startAccessingSecurityScopedResource() }
+    defer { scoped.forEach { $0.stopAccessingSecurityScopedResource() } }
+    do {
+      let report = try await work(store)
+      mangas = await store.mangas
+      message = L("importSummary", report.copied.count, report.skipped.count)
+    } catch {
+      message = error.localizedDescription
+    }
+  }
+}

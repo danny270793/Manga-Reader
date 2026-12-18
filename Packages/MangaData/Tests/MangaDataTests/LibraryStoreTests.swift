@@ -40,10 +40,10 @@ struct LibraryStoreTests {
     let manga = try #require(await store.manga(id: report.mangaID))
 
     for volume in manga.volumes {
-      let file = await store.fileURL(mangaID: manga.id, volume: volume)
+      let file = store.fileURL(mangaID: manga.id, volume: volume)
       #expect(FileManager.default.fileExists(atPath: file.path))
     }
-    let cover = await store.coverURL(mangaID: manga.id)
+    let cover = store.coverURL(mangaID: manga.id)
     #expect(FileManager.default.fileExists(atPath: cover.path))
   }
 
@@ -88,7 +88,7 @@ struct LibraryStoreTests {
     let report = try await store.importFolder(at: try narutoFolder(in: dir))
     let manga = try #require(await store.manga(id: report.mangaID))
     let volume = manga.volumes[0]
-    let file = await store.fileURL(mangaID: manga.id, volume: volume)
+    let file = store.fileURL(mangaID: manga.id, volume: volume)
 
     try await store.removeFiles(mangaID: manga.id)
 

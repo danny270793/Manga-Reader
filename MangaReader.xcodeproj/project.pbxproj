@@ -23,6 +23,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A0000000000000000000101 /* MangaCore in Frameworks */,
+				1A0000000000000000000102 /* MangaData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +67,8 @@
 			);
 			name = MangaReader;
 			packageProductDependencies = (
+				1A0000000000000000000111 /* MangaCore */,
+				1A0000000000000000000112 /* MangaData */,
 			);
 			productName = MangaReader;
 			productReference = 1A0000000000000000000F01 /* MangaReader.app */;
@@ -96,6 +100,10 @@
 			mainGroup = 1A0000000000000000000E01;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			packageReferences = (
+				1A0000000000000000000121 /* Packages/MangaCore */,
+				1A0000000000000000000122 /* Packages/MangaData */,
+			);
 			productRefGroup = 1A0000000000000000000E02 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -124,6 +132,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1A0000000000000000000121 /* Packages/MangaCore */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MangaCore;
+		};
+		1A0000000000000000000122 /* Packages/MangaData */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MangaData;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A0000000000000000000111 /* MangaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A0000000000000000000121 /* Packages/MangaCore */;
+			productName = MangaCore;
+		};
+		1A0000000000000000000112 /* MangaData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A0000000000000000000122 /* Packages/MangaData */;
+			productName = MangaData;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1A0000000000000000000B01 /* Debug */ = {
