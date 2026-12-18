@@ -38,13 +38,13 @@ public actor LibraryStore {
   }
 
   /// Where the copy of a volume is stored.
-  public func fileURL(mangaID: UUID, volume: Volume) -> URL {
+  public nonisolated func fileURL(mangaID: UUID, volume: Volume) -> URL {
     root
       .appending(path: mangaID.uuidString, directoryHint: .isDirectory)
       .appending(path: "\(volume.id.uuidString).\(volume.kind.rawValue)")
   }
 
-  public func coverURL(mangaID: UUID) -> URL {
+  public nonisolated func coverURL(mangaID: UUID) -> URL {
     root
       .appending(path: mangaID.uuidString, directoryHint: .isDirectory)
       .appending(path: "cover.jpg")
