@@ -34,6 +34,9 @@ struct LibraryView: View {
       .navigationDestination(for: UUID.self) { id in
         MangaDetailView(mangaID: id)
       }
+      .navigationDestination(for: ReadRoute.self) { route in
+        ReaderView(mangaID: route.mangaID, volumeID: route.volumeID)
+      }
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
           Menu {
@@ -83,4 +86,10 @@ struct LibraryView: View {
       .task { await library.load() }
     }
   }
+}
+
+/// Opens one volume in the reader.
+struct ReadRoute: Hashable {
+  let mangaID: UUID
+  let volumeID: UUID
 }
