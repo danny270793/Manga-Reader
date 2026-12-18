@@ -1,0 +1,9 @@
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/
+
+# Corporate network root certificates. Never commit them.
+*.pem
