@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "appTitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Danny Manga Reader" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Danny Manga Reader" } }
+      }
+    },
+    "libraryEmptyBody" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Import a manga folder or a CBZ or PDF file to start reading." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Importa una carpeta de manga o un archivo CBZ o PDF para empezar a leer." } }
+      }
+    },
+    "libraryEmptyTitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No manga yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Todavía no hay manga" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
