@@ -52,26 +52,44 @@ public actor LibraryStore {
 
   /// Deletes the copy of one volume, or of all the volumes of a manga.
   /// The metadata and the progress stay, so the volume still shows in the library.
+  ///
+  /// The library is saved first. If saving fails nothing is deleted.
   public func removeFiles(mangaID: UUID, volumeID: UUID? = nil) throws {
     guard let index = mangas.firstIndex(where: { $0.id == mangaID }) else { return }
-    let targets = mangas[index].volumes.filter { volumeID == nil || $0.id == volumeID }
-    for volume in targets where volume.isDownloaded {
-      try? FileManager.default.removeItem(at: fileURL(mangaID: mangaID, volume: volume))
-    }
+    let doomed = mangas[index].volumes
+      .filter { (volumeID == nil || $0.id == volumeID) && $0.isDownloaded }
+      .map { fileURL(mangaID: mangaID, volume: $0) }
+    let before = mangas
     if let volumeID {
       mangas[index].removeFile(volumeID: volumeID)
     } else {
       mangas[index].removeAllFiles()
     }
-    try save()
+    do {
+      try save()
+    } catch {
+      mangas = before
+      throw error
+    }
+    for url in doomed {
+      try? FileManager.default.removeItem(at: url)
+    }
   }
 
   /// Deletes a manga with everything it holds: metadata, progress, files and cover.
+  ///
+  /// The library is saved first. If saving fails nothing is deleted.
   public func deleteManga(id: UUID) throws {
+    let before = mangas
     mangas.removeAll { $0.id == id }
+    do {
+      try save()
+    } catch {
+      mangas = before
+      throw error
+    }
     let folder = root.appending(path: id.uuidString, directoryHint: .isDirectory)
     try? FileManager.default.removeItem(at: folder)
-    try save()
   }
 
   /// Saves the last page opened of a volume.
