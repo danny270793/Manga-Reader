@@ -102,6 +102,7 @@ extension LibraryStore {
           try FileManager.default.moveItem(at: temporary, to: destination)
         }
         mangas[index].setPageCount(pages, volumeID: volume.id)
+        makeVolumeCover(mangaID: mangaID, volumeID: volume.id)
         copied.append(candidate.name)
       } catch {
         try? FileManager.default.removeItem(at: temporary)
@@ -134,25 +135,28 @@ extension LibraryStore {
     }
   }
 
-  /// Writes the cover from the first readable page of the first downloaded volume.
+  /// Writes the manga cover from the first readable page of the first downloaded volume.
   private func makeCoverIfMissing(mangaID: UUID) {
     let cover = coverURL(mangaID: mangaID)
     guard !FileManager.default.fileExists(atPath: cover.path),
       let manga = mangas.first(where: { $0.id == mangaID }),
       let volume = manga.downloadedVolumes.first
     else { return }
+    if let image = firstPage(of: volume, mangaID: mangaID) {
+      try? CoverImage.writeJPEG(image, to: cover)
+    }
+  }
+
+  /// The first readable page of a volume, scaled for a cover.
+  func firstPage(of volume: Volume, mangaID: UUID) -> CGImage? {
     let file = fileURL(mangaID: mangaID, volume: volume)
-    let image: CGImage?
     switch volume.kind {
     case .cbz:
-      image = (try? CBZReader.pagePaths(in: file).first).flatMap { path in
+      return (try? CBZReader.pagePaths(in: file).first).flatMap { path in
         (try? CBZReader.pageData(at: path, in: file)).flatMap { CoverImage.decode($0) }
       }
     case .pdf:
-      image = try? PDFReader.renderPage(at: 0, of: file, maxSide: 600)
-    }
-    if let image {
-      try? CoverImage.writeJPEG(image, to: cover)
+      return try? PDFReader.renderPage(at: 0, of: file, maxSide: 600)
     }
   }
 

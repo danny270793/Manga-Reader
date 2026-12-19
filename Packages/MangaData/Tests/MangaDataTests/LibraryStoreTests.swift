@@ -213,4 +213,27 @@ struct LibraryStoreTests {
     #expect(manga.volumes.count == 1)
     #expect(manga.volumes[0].pageCount == 1)
   }
+
+  @Test("each imported volume gets its own preview, and old volumes can be given one")
+  func volumePreviews() async throws {
+    let dir = try Fixtures.temporaryDirectory()
+    let store = try LibraryStore(root: dir.appending(path: "library"))
+    let report = try await store.importFolder(at: try narutoFolder(in: dir))
+    let manga = try #require(await store.manga(id: report.mangaID))
+
+    for volume in manga.volumes {
+      let cover = store.volumeCoverURL(mangaID: manga.id, volumeID: volume.id)
+      #expect(FileManager.default.fileExists(atPath: cover.path))
+    }
+
+    // An older import without previews: remove them, then make them again.
+    for volume in manga.volumes {
+      try? FileManager.default.removeItem(at: store.volumeCoverURL(mangaID: manga.id, volumeID: volume.id))
+    }
+    await store.makeVolumeCovers(mangaID: manga.id)
+    for volume in manga.volumes {
+      let cover = store.volumeCoverURL(mangaID: manga.id, volumeID: volume.id)
+      #expect(FileManager.default.fileExists(atPath: cover.path))
+    }
+  }
 }

@@ -1,37 +1,38 @@
 import MangaCore
 import SwiftUI
 
-/// The volumes of one manga, in reading order. A volume whose file was removed
-/// shows its progress and asks for the file again.
+/// The volumes of one manga, in reading order, as a grid of covers like the library.
+/// A volume whose file was removed shows its cover and asks for the file again.
 struct MangaDetailView: View {
   @Environment(LibraryModel.self) private var library
   let mangaID: UUID
   @State private var showImporter = false
+  /// Changes after the previews are made, so the covers load again.
+  @State private var coverRevision = 0
 
   var body: some View {
     Group {
       if let manga = library.manga(id: mangaID) {
-        List {
-          Section {
-            ProgressView(value: manga.progress) {
-              Text(L("mangaProgressLabel"))
-            } currentValueLabel: {
-              Text(manga.progress, format: .percent.precision(.fractionLength(0)))
-            }
-          }
-          Section(L("volumesHeading")) {
+        ScrollView {
+          LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20)], spacing: 24) {
             ForEach(manga.volumes) { volume in
               if volume.isDownloaded {
                 NavigationLink(value: ReadRoute(mangaID: mangaID, volumeID: volume.id)) {
-                  VolumeRow(volume: volume) {}
+                  VolumeCard(volume: volume, coverURL: library.volumeCoverURL(mangaID: mangaID, volumeID: volume.id))
                 }
+                .buttonStyle(.plain)
               } else {
-                VolumeRow(volume: volume) {
+                Button {
                   showImporter = true
+                } label: {
+                  VolumeCard(volume: volume, coverURL: library.volumeCoverURL(mangaID: mangaID, volumeID: volume.id))
                 }
+                .buttonStyle(.plain)
               }
             }
           }
+          .padding()
+          .id(coverRevision)
         }
         .fileImporter(
           isPresented: $showImporter, allowedContentTypes: ImportTypes.files, allowsMultipleSelection: true
@@ -40,6 +41,10 @@ struct MangaDetailView: View {
           Task { await library.reimport(files, mangaID: mangaID) }
         }
         .navigationTitle(manga.title)
+        .task {
+          await library.ensureVolumeCovers(mangaID: mangaID)
+          coverRevision += 1
+        }
       } else {
         ContentUnavailableView(L("mangaMissingTitle"), systemImage: "questionmark.folder")
       }
@@ -47,15 +52,34 @@ struct MangaDetailView: View {
   }
 }
 
-/// One volume: its title, its progress, and whether its file is on the device.
-private struct VolumeRow: View {
+/// One volume: its cover, title and progress. Grayed out when its file is not on the device.
+private struct VolumeCard: View {
   let volume: Volume
-  let onImport: () -> Void
+  let coverURL: URL?
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
+    VStack(alignment: .leading, spacing: 8) {
+      AsyncImage(url: coverURL) { phase in
+        if case .success(let image) = phase {
+          image.resizable().scaledToFill()
+        } else {
+          ZStack {
+            Rectangle().fill(.quaternary)
+            Image(systemName: "doc.richtext")
+              .font(.largeTitle)
+              .foregroundStyle(.secondary)
+          }
+        }
+      }
+      .aspectRatio(0.7, contentMode: .fit)
+      .clipShape(.rect(cornerRadius: 12))
+      .opacity(volume.isDownloaded ? 1 : 0.45)
+
       Text(volume.title)
-        .font(.body)
+        .font(.headline)
+        .lineLimit(2)
+        .foregroundStyle(volume.isDownloaded ? .primary : .secondary)
+
       if volume.isDownloaded {
         ProgressView(value: volume.progress)
         Text(progressText)
@@ -65,11 +89,12 @@ private struct VolumeRow: View {
         Label(L("volumeNotOnDevice"), systemImage: "arrow.down.circle")
           .font(.caption)
           .foregroundStyle(.secondary)
-        Button(L("volumeImportAgain"), action: onImport)
+        Text(L("volumeImportAgain"))
           .font(.caption)
+          .foregroundStyle(.tint)
       }
     }
-    .padding(.vertical, 4)
+    .accessibilityElement(children: .combine)
   }
 
   private var progressText: String {
