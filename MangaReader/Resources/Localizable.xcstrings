@@ -572,6 +572,38 @@
         }
       }
     },
+    "icloudWaiting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for iCloud: %1$@ of %2$@ ready"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando a iCloud: %1$@ de %2$@ listos"
+          }
+        }
+      }
+    },
+    "icloudWaitingHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the app open. The import starts once the files are on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén la app abierta. La importación empieza cuando los archivos estén en este dispositivo."
+          }
+        }
+      }
+    },
     "importAction": {
       "extractionState": "stale",
       "localizations": {
@@ -670,6 +702,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar una carpeta"
+          }
+        }
+      }
+    },
+    "importPreparing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the files…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando los archivos…"
           }
         }
       }
@@ -1026,6 +1074,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo mostrar esta página."
+          }
+        }
+      }
+    },
+    "searchPrompt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search manga and volumes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar manga y tomos"
           }
         }
       }
