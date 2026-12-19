@@ -16,20 +16,37 @@ extension LibraryStore {
   /// Imports a folder as one manga. The folder name is the title. Its CBZ and
   /// PDF files become the volumes. Other files and sub-folders are skipped.
   ///
+  /// Files that are still in iCloud are downloaded first, and this waits for
+  /// them. `progress` reports `(ready, total)` while it waits.
+  ///
   /// A manga with the same title (case-insensitive) already in the library
   /// receives the files: finished volumes keep their progress.
-  public func importFolder(at folder: URL) throws -> ImportReport {
+  public func importFolder(
+    at folder: URL,
+    progress: @Sendable (Int, Int) -> Void = { _, _ in }
+  ) async throws -> ImportReport {
+    // Hidden files are read too: iCloud shows a file that is not downloaded as a hidden placeholder.
     let children = try FileManager.default.contentsOfDirectory(
-      at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles])
+      at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: [])
+    let candidates = children.filter {
+      ICloudDownloads.isPlaceholder($0) || (!$0.lastPathComponent.hasPrefix(".") && isRegularFile($0))
+    }
+    let files = try await ICloudDownloads.ensureReady(candidates, progress: progress)
     let title = folder.lastPathComponent
     let existing = mangas.first { $0.title.caseInsensitiveCompare(title) == .orderedSame }
-    let files = children.filter { isRegularFile($0) }
     return try add(files: files, to: existing?.id, title: title)
   }
 
   /// Imports loose files. They go to `mangaID` when given, or to a new manga called `title`.
-  public func importFiles(_ files: [URL], into mangaID: UUID?, title: String) throws -> ImportReport {
-    try add(files: files, to: mangaID, title: title)
+  /// Files still in iCloud are downloaded first; `progress` reports `(ready, total)`.
+  public func importFiles(
+    _ files: [URL],
+    into mangaID: UUID?,
+    title: String,
+    progress: @Sendable (Int, Int) -> Void = { _, _ in }
+  ) async throws -> ImportReport {
+    let ready = try await ICloudDownloads.ensureReady(files, progress: progress)
+    return try add(files: ready, to: mangaID, title: title)
   }
 
   /// Runs an import. If it fails half way, the library goes back to how it was.
