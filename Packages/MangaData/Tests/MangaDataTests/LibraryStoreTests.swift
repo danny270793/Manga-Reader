@@ -148,4 +148,69 @@ struct LibraryStoreTests {
     #expect(after.volumes.count == 2)
     #expect(after.total < full.total)
   }
+
+  @Test("a corrupt re-import keeps the good copy that was already there")
+  func corruptReimportKeepsGoodCopy() async throws {
+    let dir = try Fixtures.temporaryDirectory()
+    let store = try LibraryStore(root: dir.appending(path: "library"))
+    let first = try await store.importFolder(at: try narutoFolder(in: dir))
+    let manga = try #require(await store.manga(id: first.mangaID))
+    let tomo2 = try #require(manga.volumes.first { $0.fileName == "tomo 2.cbz" })
+    let file = store.fileURL(mangaID: manga.id, volume: tomo2)
+    let goodSize = try #require(try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize)
+
+    let broken = try Fixtures.makeFolder(named: "Naruto", in: try Fixtures.temporaryDirectory(), files: [
+      "tomo 2.cbz": { try Data("not a zip".utf8).write(to: $0) }
+    ])
+    await #expect(throws: MangaDataError.nothingToImport) {
+      _ = try await store.importFolder(at: broken)
+    }
+
+    let after = try #require(await store.manga(id: manga.id))
+    let kept = try #require(after.volume(id: tomo2.id))
+    #expect(kept.isDownloaded)
+    #expect(kept.pageCount == 3)
+    #expect(try file.resourceValues(forKeys: [.fileSizeKey]).fileSize == goodSize)
+    let leftovers = try FileManager.default.contentsOfDirectory(atPath: file.deletingLastPathComponent().path)
+    #expect(!leftovers.contains { $0.hasPrefix(".incoming") })
+  }
+
+  @Test("a corrupt file in an import leaves no empty volume behind")
+  func corruptFileLeavesNoGhost() async throws {
+    let dir = try Fixtures.temporaryDirectory()
+    let store = try LibraryStore(root: dir.appending(path: "library"))
+    let folder = try Fixtures.makeFolder(named: "Berserk", in: dir, files: [
+      "tomo 1.cbz": { try Fixtures.makeCBZ(at: $0, pages: ["1.jpg"]) },
+      "tomo 2.cbz": { try Data("not a zip".utf8).write(to: $0) },
+    ])
+
+    let report = try await store.importFolder(at: folder)
+
+    #expect(report.copied == ["tomo 1.cbz"])
+    #expect(report.skipped.count == 1)
+    let manga = try #require(await store.manga(id: report.mangaID))
+    #expect(manga.volumes.map(\.fileName) == ["tomo 1.cbz"])
+  }
+
+  @Test("two files with the same name in one import keep only the first")
+  func duplicateNamesInOneImport() async throws {
+    let dir = try Fixtures.temporaryDirectory()
+    let store = try LibraryStore(root: dir.appending(path: "library"))
+    let one = dir.appending(path: "one", directoryHint: .isDirectory)
+    let two = dir.appending(path: "two", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: one, withIntermediateDirectories: true)
+    try FileManager.default.createDirectory(at: two, withIntermediateDirectories: true)
+    let first = one.appending(path: "tomo 1.cbz")
+    let second = two.appending(path: "tomo 1.cbz")
+    try Fixtures.makeCBZ(at: first, pages: ["1.jpg"])
+    try Fixtures.makeCBZ(at: second, pages: ["1.jpg", "2.jpg"])
+
+    let report = try await store.importFiles([first, second], into: nil, title: "Loose")
+
+    #expect(report.copied == ["tomo 1.cbz"])
+    #expect(report.skipped.count == 1)
+    let manga = try #require(await store.manga(id: report.mangaID))
+    #expect(manga.volumes.count == 1)
+    #expect(manga.volumes[0].pageCount == 1)
+  }
 }
