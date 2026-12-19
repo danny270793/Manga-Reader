@@ -27,7 +27,9 @@ struct DataView: View {
       } else {
         Section {
           ForEach(library.mangas) { manga in
-            NavigationLink(value: manga.id) {
+            NavigationLink {
+              MangaStorageView(mangaID: manga.id)
+            } label: {
               LabeledContent(manga.title) {
                 Text((usage[manga.id]?.total ?? 0).formatted(.byteCount(style: .file)))
                   .foregroundStyle(.secondary)
@@ -43,9 +45,6 @@ struct DataView: View {
       }
     }
     .navigationTitle(L("dataTitle"))
-    .navigationDestination(for: UUID.self) { id in
-      MangaStorageView(mangaID: id)
-    }
     .task { await reload() }
     .refreshable { await reload() }
     .confirmationDialog(
