@@ -90,4 +90,13 @@ struct MangaTests {
     manga.setLastPage(-3, volumeID: v.id)
     #expect(manga.volumes[0].lastPage == 0)
   }
+
+  @Test("removing a volume drops it and keeps the others")
+  func removeVolume() {
+    let a = volume("a.cbz")
+    let b = volume("b.cbz")
+    var manga = Manga(title: "Naruto", volumes: [a, b])
+    manga.removeVolume(volumeID: a.id)
+    #expect(manga.volumes.map(\.id) == [b.id])
+  }
 }
