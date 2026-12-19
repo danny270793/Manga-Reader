@@ -129,4 +129,23 @@ struct LibraryStoreTests {
     let mangas = await store.mangas
     #expect(mangas.isEmpty)
   }
+
+  @Test("storage usage measures the files on disk and drops removed ones")
+  func storageUsage() async throws {
+    let dir = try Fixtures.temporaryDirectory()
+    let store = try LibraryStore(root: dir.appending(path: "library"))
+    let report = try await store.importFolder(at: try narutoFolder(in: dir))
+    let manga = try #require(await store.manga(id: report.mangaID))
+
+    let full = await store.storageUsage(mangaID: manga.id)
+    #expect(full.volumes.count == 3)
+    #expect(full.total >= full.volumes.values.reduce(0, +))
+    #expect(full.volumes[manga.volumes[0].id] == manga.volumes[0].byteSize)
+
+    try await store.removeFiles(mangaID: manga.id, volumeID: manga.volumes[0].id)
+    let after = await store.storageUsage(mangaID: manga.id)
+    #expect(after.volumes[manga.volumes[0].id] == nil)
+    #expect(after.volumes.count == 2)
+    #expect(after.total < full.total)
+  }
 }
