@@ -11,6 +11,9 @@ final class LibraryModel {
   private(set) var store: LibraryStore?
   /// The last message to show: an import summary or an error.
   var message: String?
+  /// Set while an import prepares its files (for example, waiting for iCloud). `nil` otherwise.
+  private(set) var busy: ImportProgress?
+  private var importTask: Task<Void, Never>?
   /// Loose files waiting for the user to name their manga.
   var pendingFiles: [URL] = []
   var pendingTitle = ""
@@ -53,8 +56,8 @@ final class LibraryModel {
 
   /// Imports a folder. Its name is the manga title.
   func importFolder(_ folder: URL) async {
-    await perform([folder]) { store in
-      try await store.importFolder(at: folder)
+    await run([folder]) { store, progress in
+      try await store.importFolder(at: folder, progress: progress)
     }
   }
 
@@ -63,30 +66,63 @@ final class LibraryModel {
     // An empty name would make a manga with no title: use the first file's name.
     let name = title.isEmpty ? (files.first?.deletingPathExtension().lastPathComponent ?? "") : title
     let existing = mangas.first { $0.title.caseInsensitiveCompare(name) == .orderedSame }?.id
-    await perform(files) { store in
-      try await store.importFiles(files, into: existing, title: name)
+    await run(files) { store, progress in
+      try await store.importFiles(files, into: existing, title: name, progress: progress)
     }
   }
 
   /// Puts files back into a manga whose copies were removed.
   func reimport(_ files: [URL], mangaID: UUID) async {
-    await perform(files) { store in
-      try await store.importFiles(files, into: mangaID, title: "")
+    await run(files) { store, progress in
+      try await store.importFiles(files, into: mangaID, title: "", progress: progress)
     }
+  }
+
+  /// Stops an import that is waiting for iCloud. Files already copied stay.
+  func cancelImport() {
+    importTask?.cancel()
+  }
+
+  /// Runs an import as a cancellable task, and shows its progress while it waits for iCloud.
+  private func run(
+    _ urls: [URL],
+    _ work: @escaping @Sendable (LibraryStore, @escaping @Sendable (Int, Int) -> Void) async throws -> ImportReport
+  ) async {
+    let task = Task { await perform(urls, work) }
+    importTask = task
+    await task.value
+    importTask = nil
   }
 
   /// Runs an import, keeping the security-scoped access the Files app gave us.
   private func perform(
     _ urls: [URL],
-    _ work: (LibraryStore) async throws -> ImportReport
+    _ work: @Sendable (LibraryStore, @escaping @Sendable (Int, Int) -> Void) async throws -> ImportReport
   ) async {
     guard let store else { return }
     let scoped = urls.filter { $0.startAccessingSecurityScopedResource() }
     defer { scoped.forEach { $0.stopAccessingSecurityScopedResource() } }
+
+    // Progress comes from the store's thread; a stream hands it to the main actor safely.
+    let (updates, continuation) = AsyncStream<(Int, Int)>.makeStream()
+    let listener = Task { @MainActor in
+      for await (done, total) in updates {
+        busy = ImportProgress(done: done, total: total)
+      }
+    }
+    busy = ImportProgress(done: 0, total: 0)
+    defer {
+      continuation.finish()
+      listener.cancel()
+      busy = nil
+    }
+
     do {
-      let report = try await work(store)
+      let report = try await work(store) { continuation.yield(($0, $1)) }
       mangas = await store.mangas
       message = L("importSummary", report.copied.count, report.skipped.count)
+    } catch is CancellationError {
+      mangas = await store.mangas
     } catch {
       mangas = await store.mangas
       message = error.localizedDescription
@@ -130,4 +166,10 @@ final class LibraryModel {
       message = error.localizedDescription
     }
   }
+}
+
+/// How far an import has got in making its files ready.
+struct ImportProgress: Equatable {
+  var done: Int
+  var total: Int
 }
