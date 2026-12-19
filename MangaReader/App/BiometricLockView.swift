@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Covers the app until Face ID or Touch ID passes. If biometrics are off in
-/// Settings, or the device has none, it opens at once.
+/// Settings, or the device has no passcode at all, it opens at once.
 struct BiometricLockView: View {
   @Environment(Preferences.self) private var prefs
   let onUnlocked: () -> Void
@@ -37,7 +37,7 @@ struct BiometricLockView: View {
     guard !busy else { return }
     busy = true
     defer { busy = false }
-    if !prefs.biometricUnlock || !prefs.biometricAvailable {
+    if !prefs.biometricUnlock || !prefs.canAuthenticate {
       onUnlocked()
       return
     }
