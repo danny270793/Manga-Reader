@@ -15,6 +15,10 @@ public enum PDFReader {
       throw MangaDataError.unreadable(url.lastPathComponent)
     }
     let box = page.bounds(for: .mediaBox)
+    // A page with no size cannot be scaled; this also avoids dividing by zero.
+    guard box.width > 0, box.height > 0 else {
+      throw MangaDataError.unreadable(url.lastPathComponent)
+    }
     let scale = maxSide / max(box.width, box.height)
     let width = Int((box.width * scale).rounded())
     let height = Int((box.height * scale).rounded())
