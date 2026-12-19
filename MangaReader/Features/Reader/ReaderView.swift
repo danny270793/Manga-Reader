@@ -28,6 +28,14 @@ struct ReaderView: View {
     .toolbar(showChrome ? .visible : .hidden, for: .navigationBar)
     .statusBarHidden(!showChrome)
     .toolbarBackground(.hidden, for: .navigationBar)
+    .onDisappear {
+      // Save the last page turn, then let the library show the new progress.
+      let model = reader
+      Task {
+        await model?.flush()
+        await library.refresh()
+      }
+    }
     .task {
       guard reader == nil, let store = library.store, let volume = library.manga(id: mangaID)?.volume(id: volumeID) else {
         return
