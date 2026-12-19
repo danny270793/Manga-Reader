@@ -26,6 +26,12 @@ final class LibraryModel {
     }
   }
 
+  /// Reloads the list from the store, such as after reading changed the progress.
+  func refresh() async {
+    guard let store else { return }
+    mangas = await store.mangas
+  }
+
   func manga(id: UUID) -> Manga? {
     mangas.first { $0.id == id }
   }
@@ -44,9 +50,11 @@ final class LibraryModel {
 
   /// Puts loose files into the manga called `title`, or into a new one.
   func importFiles(_ files: [URL], title: String) async {
-    let existing = mangas.first { $0.title.caseInsensitiveCompare(title) == .orderedSame }?.id
+    // An empty name would make a manga with no title: use the first file's name.
+    let name = title.isEmpty ? (files.first?.deletingPathExtension().lastPathComponent ?? "") : title
+    let existing = mangas.first { $0.title.caseInsensitiveCompare(name) == .orderedSame }?.id
     await perform(files) { store in
-      try await store.importFiles(files, into: existing, title: title)
+      try await store.importFiles(files, into: existing, title: name)
     }
   }
 
@@ -70,6 +78,7 @@ final class LibraryModel {
       mangas = await store.mangas
       message = L("importSummary", report.copied.count, report.skipped.count)
     } catch {
+      mangas = await store.mangas
       message = error.localizedDescription
     }
   }
