@@ -57,6 +57,11 @@ public struct Manga: Codable, Equatable, Identifiable, Sendable {
     volumes.sort { NaturalSort.isOrderedBefore($0.fileName, $1.fileName) }
   }
 
+  /// Drops a volume from the manga entirely. Used to undo an import that failed.
+  public mutating func removeVolume(volumeID: UUID) {
+    volumes.removeAll { $0.id == volumeID }
+  }
+
   /// Marks one volume as removed from the device. Its metadata is kept.
   public mutating func removeFile(volumeID: UUID) {
     guard let index = volumes.firstIndex(where: { $0.id == volumeID }) else { return }
