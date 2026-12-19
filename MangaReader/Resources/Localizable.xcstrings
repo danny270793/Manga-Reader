@@ -1,6 +1,166 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "aboutApp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        }
+      }
+    },
+    "aboutBulletFormats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads CBZ and PDF volumes, grouped by manga"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee tomos CBZ y PDF, agrupados por manga"
+          }
+        }
+      }
+    },
+    "aboutBulletOffline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works offline once the files are on the device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona sin conexión una vez que los archivos están en el dispositivo"
+          }
+        }
+      }
+    },
+    "aboutBulletProgress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remembers the page you were on in each volume"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuerda la página en la que te quedaste en cada tomo"
+          }
+        }
+      }
+    },
+    "aboutDeveloperGithub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
+          }
+        }
+      }
+    },
+    "aboutDeveloperHeading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desarrollador"
+          }
+        }
+      }
+    },
+    "aboutDeveloperWebsite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web"
+          }
+        }
+      }
+    },
+    "aboutFeaturesHeading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Features"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciones"
+          }
+        }
+      }
+    },
+    "aboutTagline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read your manga and PDF volumes offline, from the Files app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee tus tomos de manga en CBZ y PDF sin conexión, desde la app Archivos."
+          }
+        }
+      }
+    },
+    "aboutVersion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión"
+          }
+        }
+      }
+    },
     "appTitle": {
       "localizations": {
         "en": {
@@ -561,6 +721,166 @@
         }
       }
     },
+    "privacyBackupBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library folder is excluded from iCloud backup, so the copies are not uploaded to iCloud by the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta de la biblioteca está excluida de la copia de seguridad de iCloud, así que la app no sube las copias a iCloud."
+          }
+        }
+      }
+    },
+    "privacyBackupTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad en iCloud"
+          }
+        }
+      }
+    },
+    "privacyDataBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copies of the files you import, the covers, your progress and your settings. They stay in the app's own storage on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias de los archivos que importas, las portadas, tu progreso y tus ajustes. Se quedan en el almacenamiento propio de la app en este dispositivo."
+          }
+        }
+      }
+    },
+    "privacyDataTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is stored"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué se guarda"
+          }
+        }
+      }
+    },
+    "privacyLockBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you turn on the lock, the check is done by iOS. The app never sees your biometric data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si activas el bloqueo, la comprobación la hace iOS. La app nunca ve tus datos biométricos."
+          }
+        }
+      }
+    },
+    "privacyLockTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID and Touch ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID y Touch ID"
+          }
+        }
+      }
+    },
+    "privacyNetworkBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app does not send or receive your data. Links in About open in Safari only when you tap them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app no envía ni recibe tus datos. Los enlaces de Acerca de se abren en Safari solo si los tocas."
+          }
+        }
+      }
+    },
+    "privacyNetworkTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red"
+          }
+        }
+      }
+    },
+    "privacyPolicy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        }
+      }
+    },
+    "privacyTagline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app keeps everything on your device. It has no accounts, no analytics and no server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app guarda todo en tu dispositivo. No tiene cuentas, analítica ni servidor."
+          }
+        }
+      }
+    },
     "readerCannotOpen": {
       "localizations": {
         "en": {
@@ -589,6 +909,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo mostrar esta página."
+          }
+        }
+      }
+    },
+    "settingsAboutSection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
           }
         }
       }
@@ -877,6 +1213,166 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "termsChangesBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These terms can change. The version in About shows the one that applies."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos términos pueden cambiar. La versión en Acerca de indica la que aplica."
+          }
+        }
+      }
+    },
+    "termsChangesTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios"
+          }
+        }
+      }
+    },
+    "termsDisclaimerBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app is provided as is, without warranty of any kind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app se ofrece tal cual, sin garantía de ningún tipo."
+          }
+        }
+      }
+    },
+    "termsDisclaimerTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No warranty"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin garantía"
+          }
+        }
+      }
+    },
+    "termsLiabilityBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The developer is not liable for lost files or progress. Delete data only from the Data screen, and keep your own copies of important files."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El desarrollador no responde por archivos o progreso perdidos. Borra datos solo desde la pantalla de datos y guarda tus propias copias de los archivos importantes."
+          }
+        }
+      }
+    },
+    "termsLiabilityTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liability"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Responsabilidad"
+          }
+        }
+      }
+    },
+    "termsOfUse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of use"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Términos de uso"
+          }
+        }
+      }
+    },
+    "termsRightsBody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only import manga you have the right to use. The app does not download, find or share manga."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa solo manga que tengas derecho a usar. La app no descarga, busca ni comparte manga."
+          }
+        }
+      }
+    },
+    "termsRightsTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your files"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus archivos"
+          }
+        }
+      }
+    },
+    "termsTagline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plain terms for using the app. They are not a legal contract with a third party."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condiciones sencillas para usar la app. No son un contrato legal con terceros."
           }
         }
       }
