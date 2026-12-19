@@ -83,6 +83,12 @@ final class LibraryModel {
     }
   }
 
+  /// Space used by one manga, measured on disk.
+  func storageUsage(for mangaID: UUID) async -> StorageUsage {
+    guard let store else { return .empty }
+    return await store.storageUsage(mangaID: mangaID)
+  }
+
   /// Space used by every manga, measured on disk.
   func storageUsage() async -> [UUID: StorageUsage] {
     guard let store else { return [:] }
