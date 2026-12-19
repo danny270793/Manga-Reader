@@ -27,6 +27,12 @@ struct SettingsView: View {
           }
         }
 
+        Section(L("settingsAboutSection")) {
+          NavigationLink(L("aboutApp")) { LegalView(kind: .about) }
+          NavigationLink(L("privacyPolicy")) { LegalView(kind: .privacy) }
+          NavigationLink(L("termsOfUse")) { LegalView(kind: .terms) }
+        }
+
         Section(L("settingsAppearance")) {
           Picker(L("settingsLanguage"), selection: $prefs.language) {
             ForEach(AppLanguage.allCases) { language in
