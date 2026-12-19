@@ -45,6 +45,7 @@ struct MangaDetailView: View {
           await library.ensureVolumeCovers(mangaID: mangaID)
           coverRevision += 1
         }
+        .importProgressOverlay()
       } else {
         ContentUnavailableView(L("mangaMissingTitle"), systemImage: "questionmark.folder")
       }
