@@ -30,6 +30,18 @@ public struct Manga: Codable, Equatable, Identifiable, Sendable {
     return volumes.reduce(0) { $0 + $1.progress } / Double(volumes.count)
   }
 
+  /// Whether this manga matches the text typed in the search field.
+  ///
+  /// It matches the manga title or any volume title, ignoring case and accents.
+  /// An empty search matches every manga.
+  public func matches(search: String) -> Bool {
+    let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !query.isEmpty else { return true }
+    let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+    if title.range(of: query, options: options) != nil { return true }
+    return volumes.contains { $0.title.range(of: query, options: options) != nil }
+  }
+
   public func volume(id: UUID) -> Volume? {
     volumes.first { $0.id == id }
   }
