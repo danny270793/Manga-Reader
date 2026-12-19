@@ -39,6 +39,8 @@ struct LegalView: View {
         Section(L("aboutDeveloperHeading")) {
           Link(L("aboutDeveloperGithub"), destination: URL(string: "https://github.com/danny270793")!)
           Link(L("aboutDeveloperWebsite"), destination: URL(string: "https://danny270793.github.io/")!)
+          Link(L("aboutDeveloperYoutube"), destination: URL(string: "https://www.youtube.com/channel/UC5MAQWU2s2VESTXaUo-ysgg")!)
+          Link(L("aboutDeveloperLinkedin"), destination: URL(string: "https://www.linkedin.com/in/danny270793/")!)
         }
       case .privacy:
         Section {

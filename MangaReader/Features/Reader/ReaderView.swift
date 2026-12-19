@@ -28,6 +28,8 @@ struct ReaderView: View {
     .toolbar(showChrome ? .visible : .hidden, for: .navigationBar)
     .statusBarHidden(!showChrome)
     .toolbarBackground(.hidden, for: .navigationBar)
+    // Reading takes the whole screen: the Library and Settings tab bar stays away.
+    .toolbar(.hidden, for: .tabBar)
     .onDisappear {
       // Save the last page turn, then let the library show the new progress.
       let model = reader

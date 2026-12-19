@@ -1,7 +1,18 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
     "aboutApp": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -18,6 +29,7 @@
       }
     },
     "aboutBulletFormats": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -34,6 +46,7 @@
       }
     },
     "aboutBulletOffline": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -50,6 +63,7 @@
       }
     },
     "aboutBulletProgress": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -66,6 +80,7 @@
       }
     },
     "aboutDeveloperGithub": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -82,6 +97,7 @@
       }
     },
     "aboutDeveloperHeading": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -97,7 +113,25 @@
         }
       }
     },
+    "aboutDeveloperLinkedin": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LinkedIn"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LinkedIn"
+          }
+        }
+      }
+    },
     "aboutDeveloperWebsite": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -113,7 +147,25 @@
         }
       }
     },
+    "aboutDeveloperYoutube": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        }
+      }
+    },
     "aboutFeaturesHeading": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -130,6 +182,7 @@
       }
     },
     "aboutTagline": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -146,6 +199,7 @@
       }
     },
     "aboutVersion": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -162,6 +216,7 @@
       }
     },
     "appTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -178,6 +233,7 @@
       }
     },
     "biometricLockBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -194,6 +250,7 @@
       }
     },
     "biometricLockTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -210,6 +267,7 @@
       }
     },
     "biometricLockUnlockButton": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -226,6 +284,7 @@
       }
     },
     "cancel": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -242,6 +301,7 @@
       }
     },
     "dataConfirmDeleteBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -258,6 +318,7 @@
       }
     },
     "dataConfirmDeleteTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -274,6 +335,7 @@
       }
     },
     "dataConfirmRemoveFilesBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -290,6 +352,7 @@
       }
     },
     "dataConfirmRemoveFilesTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -306,6 +369,7 @@
       }
     },
     "dataConfirmRemoveVolumeBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -322,6 +386,7 @@
       }
     },
     "dataConfirmRemoveVolumeTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -338,6 +403,7 @@
       }
     },
     "dataDeleteAction": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -354,6 +420,7 @@
       }
     },
     "dataDeleteManga": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -370,6 +437,7 @@
       }
     },
     "dataEmpty": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -386,6 +454,7 @@
       }
     },
     "dataMangaSize": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -402,6 +471,7 @@
       }
     },
     "dataRemoveAction": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -418,22 +488,24 @@
       }
     },
     "dataRemoveFiles": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove the files, keep the progress"
+            "value": "Remove all files, keep progress"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitar los archivos, conservar el progreso"
+            "value": "Quitar todos los archivos, conservar progreso"
           }
         }
       }
     },
     "dataRemoveVolume": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -450,6 +522,7 @@
       }
     },
     "dataTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -466,6 +539,7 @@
       }
     },
     "dataTotal": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -482,6 +556,7 @@
       }
     },
     "done": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -498,6 +573,7 @@
       }
     },
     "importAction": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -514,6 +590,7 @@
       }
     },
     "importFiles": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -530,6 +607,7 @@
       }
     },
     "importFilesBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -546,6 +624,7 @@
       }
     },
     "importFilesPlaceholder": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -562,6 +641,7 @@
       }
     },
     "importFilesTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -578,6 +658,7 @@
       }
     },
     "importFolder": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -594,6 +675,7 @@
       }
     },
     "importSummary": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -610,6 +692,7 @@
       }
     },
     "importTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -626,6 +709,7 @@
       }
     },
     "libraryEmptyBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -642,6 +726,7 @@
       }
     },
     "libraryEmptyTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -658,6 +743,7 @@
       }
     },
     "libraryTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -674,6 +760,7 @@
       }
     },
     "mangaMissingTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -690,6 +777,7 @@
       }
     },
     "mangaOnDeviceFormat": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -706,6 +794,7 @@
       }
     },
     "mangaProgressLabel": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -722,6 +811,7 @@
       }
     },
     "privacyBackupBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -738,6 +828,7 @@
       }
     },
     "privacyBackupTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -754,6 +845,7 @@
       }
     },
     "privacyDataBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -770,6 +862,7 @@
       }
     },
     "privacyDataTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -786,6 +879,7 @@
       }
     },
     "privacyLockBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -802,6 +896,7 @@
       }
     },
     "privacyLockTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -818,6 +913,7 @@
       }
     },
     "privacyNetworkBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -834,6 +930,7 @@
       }
     },
     "privacyNetworkTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -850,6 +947,7 @@
       }
     },
     "privacyPolicy": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -866,6 +964,7 @@
       }
     },
     "privacyTagline": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -881,7 +980,24 @@
         }
       }
     },
+    "rateApp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate the app"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calificar la app"
+          }
+        }
+      }
+    },
     "readerCannotOpen": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -898,6 +1014,7 @@
       }
     },
     "readerPageMissing": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -914,6 +1031,7 @@
       }
     },
     "settingsAboutSection": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -930,6 +1048,7 @@
       }
     },
     "settingsAppearance": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -946,6 +1065,7 @@
       }
     },
     "settingsBiometricAuthReason": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -962,6 +1082,7 @@
       }
     },
     "settingsBiometricResumeReason": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -978,6 +1099,7 @@
       }
     },
     "settingsBiometricUnavailable": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -994,6 +1116,7 @@
       }
     },
     "settingsBiometricUnlockSubtitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1010,6 +1133,7 @@
       }
     },
     "settingsBiometricUnlockTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1026,6 +1150,7 @@
       }
     },
     "settingsDataSection": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1042,6 +1167,7 @@
       }
     },
     "settingsLanguage": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1058,6 +1184,7 @@
       }
     },
     "settingsLanguageEnglish": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1074,6 +1201,7 @@
       }
     },
     "settingsLanguageSpanish": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1090,6 +1218,7 @@
       }
     },
     "settingsLanguageSystem": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1106,6 +1235,7 @@
       }
     },
     "settingsSecuritySection": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1122,6 +1252,7 @@
       }
     },
     "settingsTheme": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1138,6 +1269,7 @@
       }
     },
     "settingsThemeDark": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1154,6 +1286,7 @@
       }
     },
     "settingsThemeLight": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1170,6 +1303,7 @@
       }
     },
     "settingsThemeSystem": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1186,6 +1320,7 @@
       }
     },
     "tabLibrary": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1202,6 +1337,7 @@
       }
     },
     "tabSettings": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1218,6 +1354,7 @@
       }
     },
     "termsChangesBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1234,6 +1371,7 @@
       }
     },
     "termsChangesTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1250,6 +1388,7 @@
       }
     },
     "termsDisclaimerBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1266,6 +1405,7 @@
       }
     },
     "termsDisclaimerTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1282,6 +1422,7 @@
       }
     },
     "termsLiabilityBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1298,6 +1439,7 @@
       }
     },
     "termsLiabilityTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1314,6 +1456,7 @@
       }
     },
     "termsOfUse": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1330,6 +1473,7 @@
       }
     },
     "termsRightsBody": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1346,6 +1490,7 @@
       }
     },
     "termsRightsTitle": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1362,6 +1507,7 @@
       }
     },
     "termsTagline": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1378,6 +1524,7 @@
       }
     },
     "volumeImportAgain": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1394,6 +1541,7 @@
       }
     },
     "volumeNotOnDevice": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1410,6 +1558,7 @@
       }
     },
     "volumePageFormat": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1426,6 +1575,7 @@
       }
     },
     "volumeUnread": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1442,6 +1592,7 @@
       }
     },
     "volumesHeading": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {

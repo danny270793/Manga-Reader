@@ -32,6 +32,16 @@ final class LibraryModel {
     mangas = await store.mangas
   }
 
+  /// The preview of one volume. The file may not exist yet; the view shows a placeholder then.
+  func volumeCoverURL(mangaID: UUID, volumeID: UUID) -> URL? {
+    store?.volumeCoverURL(mangaID: mangaID, volumeID: volumeID)
+  }
+
+  /// Makes the previews that older imports do not have yet.
+  func ensureVolumeCovers(mangaID: UUID) async {
+    await store?.makeVolumeCovers(mangaID: mangaID)
+  }
+
   func manga(id: UUID) -> Manga? {
     mangas.first { $0.id == id }
   }
@@ -81,6 +91,12 @@ final class LibraryModel {
       mangas = await store.mangas
       message = error.localizedDescription
     }
+  }
+
+  /// Space used by one manga, measured on disk.
+  func storageUsage(for mangaID: UUID) async -> StorageUsage {
+    guard let store else { return .empty }
+    return await store.storageUsage(mangaID: mangaID)
   }
 
   /// Space used by every manga, measured on disk.

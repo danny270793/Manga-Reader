@@ -1,8 +1,10 @@
+import StoreKit
 import SwiftUI
 
 /// The Settings tab: the lock, the language and the theme.
 struct SettingsView: View {
   @Environment(Preferences.self) private var prefs
+  @Environment(\.requestReview) private var requestReview
   @State private var notice: String?
 
   var body: some View {
@@ -27,12 +29,6 @@ struct SettingsView: View {
           }
         }
 
-        Section(L("settingsAboutSection")) {
-          NavigationLink(L("aboutApp")) { LegalView(kind: .about) }
-          NavigationLink(L("privacyPolicy")) { LegalView(kind: .privacy) }
-          NavigationLink(L("termsOfUse")) { LegalView(kind: .terms) }
-        }
-
         Section(L("settingsAppearance")) {
           Picker(L("settingsLanguage"), selection: $prefs.language) {
             ForEach(AppLanguage.allCases) { language in
@@ -44,6 +40,13 @@ struct SettingsView: View {
               Text(theme.label).tag(theme)
             }
           }
+        }
+
+        Section(L("settingsAboutSection")) {
+          NavigationLink(L("aboutApp")) { LegalView(kind: .about) }
+          Button(L("rateApp")) { requestReview() }
+          NavigationLink(L("privacyPolicy")) { LegalView(kind: .privacy) }
+          NavigationLink(L("termsOfUse")) { LegalView(kind: .terms) }
         }
       }
       .navigationTitle(L("tabSettings"))
