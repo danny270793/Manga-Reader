@@ -18,6 +18,8 @@ final class ReaderModel {
   private let file: URL
   private let kind: VolumeKind
   private let startPage: Int
+  /// The last save. Each save waits for the one before it, so they land in order.
+  private var saveTask: Task<Void, Never>?
   /// Page paths inside a CBZ. Empty for a PDF, which is read by page index.
   private var paths: [String] = []
 
@@ -62,7 +64,19 @@ final class ReaderModel {
   func show(page: Int) {
     guard page != currentPage, (0..<pageCount).contains(page) else { return }
     currentPage = page
-    Task { try? await store.setLastPage(page, mangaID: mangaID, volumeID: volumeID) }
+    let previous = saveTask
+    let store = store
+    let mangaID = mangaID
+    let volumeID = volumeID
+    saveTask = Task {
+      await previous?.value
+      try? await store.setLastPage(page, mangaID: mangaID, volumeID: volumeID)
+    }
+  }
+
+  /// Waits until every page turn has been saved.
+  func flush() async {
+    await saveTask?.value
   }
 
   /// The decoded picture of one page, or `nil` if it cannot be read.
