@@ -998,13 +998,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask every time the app opens or comes back."
+            "value": "Ask every time the app opens or comes back. The passcode works if Face ID fails."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pedirlo cada vez que se abre la app o vuelve."
+            "value": "Pedirlo cada vez que se abre la app o vuelve. El código del dispositivo sirve si Face ID falla."
           }
         }
       }

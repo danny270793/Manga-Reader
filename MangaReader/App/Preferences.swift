@@ -68,8 +68,14 @@ final class Preferences {
     LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
   }
 
+  /// The device can ask for Face ID, Touch ID or the passcode.
+  var canAuthenticate: Bool {
+    LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+  }
+
+  /// Asks for Face ID or Touch ID, and the passcode if biometrics fail or are locked out.
   func authenticate(reason: String) async -> Bool {
     let context = LAContext()
-    return (try? await context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason)) ?? false
+    return (try? await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)) ?? false
   }
 }
