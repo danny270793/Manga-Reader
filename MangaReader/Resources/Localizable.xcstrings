@@ -273,6 +273,38 @@
         }
       }
     },
+    "readerCannotOpen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This volume could not be opened."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir este tomo."
+          }
+        }
+      }
+    },
+    "readerPageMissing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page could not be shown."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo mostrar esta página."
+          }
+        }
+      }
+    },
     "volumeImportAgain": {
       "localizations": {
         "en": {

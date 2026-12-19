@@ -21,8 +21,14 @@ struct MangaDetailView: View {
           }
           Section(L("volumesHeading")) {
             ForEach(manga.volumes) { volume in
-              VolumeRow(volume: volume) {
-                showImporter = true
+              if volume.isDownloaded {
+                NavigationLink(value: ReadRoute(mangaID: mangaID, volumeID: volume.id)) {
+                  VolumeRow(volume: volume) {}
+                }
+              } else {
+                VolumeRow(volume: volume) {
+                  showImporter = true
+                }
               }
             }
           }
