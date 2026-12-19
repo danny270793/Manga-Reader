@@ -73,4 +73,36 @@ final class LibraryModel {
       message = error.localizedDescription
     }
   }
+
+  /// Space used by every manga, measured on disk.
+  func storageUsage() async -> [UUID: StorageUsage] {
+    guard let store else { return [:] }
+    var usage: [UUID: StorageUsage] = [:]
+    for manga in mangas {
+      usage[manga.id] = await store.storageUsage(mangaID: manga.id)
+    }
+    return usage
+  }
+
+  /// Deletes the copy of one volume, or of every volume of a manga. Progress stays.
+  func removeFiles(mangaID: UUID, volumeID: UUID? = nil) async {
+    guard let store else { return }
+    do {
+      try await store.removeFiles(mangaID: mangaID, volumeID: volumeID)
+      mangas = await store.mangas
+    } catch {
+      message = error.localizedDescription
+    }
+  }
+
+  /// Deletes a manga with everything in it.
+  func deleteManga(id: UUID) async {
+    guard let store else { return }
+    do {
+      try await store.deleteManga(id: id)
+      mangas = await store.mangas
+    } catch {
+      message = error.localizedDescription
+    }
+  }
 }

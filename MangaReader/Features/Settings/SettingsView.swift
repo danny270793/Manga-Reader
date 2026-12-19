@@ -21,6 +21,12 @@ struct SettingsView: View {
           .disabled(!prefs.biometricAvailable && !prefs.biometricUnlock)
         }
 
+        Section(L("settingsDataSection")) {
+          NavigationLink(L("dataTitle")) {
+            DataView()
+          }
+        }
+
         Section(L("settingsAppearance")) {
           Picker(L("settingsLanguage"), selection: $prefs.language) {
             ForEach(AppLanguage.allCases) { language in
