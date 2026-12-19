@@ -422,13 +422,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove the files, keep the progress"
+            "value": "Remove all files, keep progress"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitar los archivos, conservar el progreso"
+            "value": "Quitar todos los archivos, conservar progreso"
           }
         }
       }
