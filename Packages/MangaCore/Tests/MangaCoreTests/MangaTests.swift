@@ -99,4 +99,26 @@ struct MangaTests {
     manga.removeVolume(volumeID: a.id)
     #expect(manga.volumes.map(\.id) == [b.id])
   }
+
+  @Test("search ignores case and accents")
+  func searchByTitle() {
+    let manga = Manga(title: "Pokémon", volumes: [volume("tomo 1.cbz")])
+    #expect(manga.matches(search: "pokemon"))
+    #expect(manga.matches(search: "  MON "))
+    #expect(!manga.matches(search: "naruto"))
+  }
+
+  @Test("search also looks at the volume titles")
+  func searchByVolume() {
+    let manga = Manga(title: "Naruto", volumes: [volume("Special Edition.cbz")])
+    #expect(manga.matches(search: "special"))
+    #expect(!manga.matches(search: "cbz"))
+  }
+
+  @Test("an empty search matches every manga")
+  func emptySearch() {
+    let manga = Manga(title: "Naruto")
+    #expect(manga.matches(search: ""))
+    #expect(manga.matches(search: "   "))
+  }
 }

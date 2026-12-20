@@ -1,3 +1,4 @@
+import MangaCore
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -6,6 +7,12 @@ struct LibraryView: View {
   @Environment(LibraryModel.self) private var library
   @State private var showFolderImporter = false
   @State private var showFileImporter = false
+  @State private var query = ""
+
+  /// The mangas that match the search text, in the library order.
+  private var visibleMangas: [Manga] {
+    library.mangas.filter { $0.matches(search: query) }
+  }
 
   var body: some View {
     @Bindable var library = library
@@ -16,10 +23,12 @@ struct LibraryView: View {
             L("libraryEmptyTitle"),
             systemImage: "books.vertical",
             description: Text(L("libraryEmptyBody")))
+        } else if visibleMangas.isEmpty {
+          ContentUnavailableView.search(text: query)
         } else {
           ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20)], spacing: 24) {
-              ForEach(library.mangas) { manga in
+              ForEach(visibleMangas) { manga in
                 NavigationLink(value: manga.id) {
                   MangaCard(manga: manga, coverURL: library.coverURL(for: manga.id))
                 }
@@ -31,6 +40,7 @@ struct LibraryView: View {
         }
       }
       .navigationTitle(L("libraryTitle"))
+      .searchable(text: $query, prompt: Text(L("searchPrompt")))
       .navigationDestination(for: UUID.self) { id in
         MangaDetailView(mangaID: id)
       }
@@ -84,6 +94,7 @@ struct LibraryView: View {
         Text(library.message ?? "")
       }
       .task { await library.load() }
+      .importProgressOverlay()
     }
   }
 }
