@@ -42,19 +42,43 @@ public enum ICloudDownloads {
     return name.hasPrefix(".") && name.hasSuffix(".icloud") && name.count > ".icloud".count + 1
   }
 
+  /// How often the download is asked for again while a file is still not ready. iCloud can
+  /// stop a download that was requested once, so asking again is what gets it moving.
+  private static let retryEvery: Duration = .seconds(10)
+
+  /// How long one file may stay not ready before the import gives up on it. Without this the
+  /// import waited forever at the same count.
+  private static let giveUpAfter: Duration = .seconds(180)
+
   /// Asks iCloud for the file, then waits until the real file is on the device.
   private static func waitUntilReady(requested: URL, real: URL) async throws {
     let fileManager = FileManager.default
-    let source = fileManager.fileExists(atPath: requested.path) ? requested : real
-    // Fails for files that are not in iCloud. That is fine: they are already here.
-    try? fileManager.startDownloadingUbiquitousItem(at: source)
+    let clock = ContinuousClock()
+    let start = clock.now
+    var lastRequest = start
+    request(requested: requested, real: real)
     while true {
       try Task.checkCancellation()
       if fileManager.fileExists(atPath: real.path), isReady(real) {
         return
       }
+      let now = clock.now
+      if now - start >= giveUpAfter {
+        throw MangaDataError.iCloudTimedOut(real.lastPathComponent)
+      }
+      if now - lastRequest >= retryEvery {
+        lastRequest = now
+        request(requested: requested, real: real)
+      }
       try await Task.sleep(for: .milliseconds(500))
     }
+  }
+
+  /// Starts the download. Fails for files that are not in iCloud, which is fine: they are here already.
+  private static func request(requested: URL, real: URL) {
+    let fileManager = FileManager.default
+    let source = fileManager.fileExists(atPath: requested.path) ? requested : real
+    try? fileManager.startDownloadingUbiquitousItem(at: source)
   }
 
   /// A file is ready when it is not in iCloud, or iCloud has it on the device.
