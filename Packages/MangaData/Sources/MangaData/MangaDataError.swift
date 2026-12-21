@@ -10,6 +10,8 @@ public enum MangaDataError: Error, Equatable, LocalizedError {
   case missingPage(String)
   /// The folder or file has nothing the app can read.
   case nothingToImport
+  /// iCloud did not finish downloading the file in time.
+  case iCloudTimedOut(String)
 
   public var errorDescription: String? {
     switch self {
@@ -17,6 +19,7 @@ public enum MangaDataError: Error, Equatable, LocalizedError {
     case .noPages(let name): "\(name) has no page images."
     case .missingPage(let name): "Page \(name) is missing from the archive."
     case .nothingToImport: "There are no CBZ or PDF files to import."
+    case .iCloudTimedOut(let name): "iCloud did not finish downloading \(name). Check the connection and try again."
     }
   }
 }
